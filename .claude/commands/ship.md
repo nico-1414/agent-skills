@@ -9,6 +9,8 @@ Invoke the agent-skills:shipping-and-launch skill.
 
 ## Phase A — Parallel fan-out
 
+If the project declares conventions (`references/project-conventions.md`), tell each persona to apply their `review-checklist` file as well.
+
 Spawn three subagents concurrently using the Agent tool. **Issue all three Agent tool calls in a single assistant turn so they execute in parallel** — sequential calls defeat the purpose of this command.
 
 In Claude Code, each call passes `subagent_type` matching the persona's `name` field:
@@ -32,10 +34,9 @@ Once all three reports are back, the main agent (not a sub-persona) synthesizes 
 
 1. **Code Quality** — Aggregate Critical/Required findings from `code-reviewer` and any failing tests, lint, or build output. Resolve duplicates between reviewers.
 2. **Security** — Promote any Critical/High `security-auditor` findings to launch blockers. Cross-reference with `code-reviewer`'s security axis.
-3. **Performance** — Pull from `code-reviewer`'s performance axis; cross-check Core Web Vitals if applicable.
-4. **Accessibility** — Verify keyboard nav, screen reader support, contrast (not covered by the three personas — handle directly here, or invoke the accessibility checklist).
-5. **Infrastructure** — Env vars, migrations, monitoring, feature flags. Verify directly.
-6. **Documentation** — README, ADRs, changelog. Verify directly.
+3. **Performance** — Pull from `code-reviewer`'s performance axis.
+4. **Infrastructure** — Env vars, migrations, monitoring, feature flags. Verify directly.
+5. **Documentation** — README, ADRs, changelog. Verify directly.
 
 ## Phase C — Decision and rollback
 
@@ -43,6 +44,7 @@ Produce a single output:
 
 ```markdown
 ## Ship Decision: GO | NO-GO
+(With project conventions: READY FOR HUMAN REVIEW | NOT READY — this command never approves a deploy.)
 
 ### Blockers (must fix before ship)
 - [Source persona: Critical finding + file:line]
@@ -55,7 +57,7 @@ Produce a single output:
 
 ### Rollback plan
 - Trigger conditions: [what signals would prompt rollback]
-- Rollback procedure: [exact steps]
+- Rollback procedure: [exact steps; with project conventions, the `deploy` procedure they name]
 - Recovery time objective: [target]
 
 ### Specialist reports (full)
@@ -70,4 +72,4 @@ Produce a single output:
 2. Personas do not call each other. The main agent merges in Phase B.
 3. The rollback plan is mandatory before any GO decision.
 4. If any persona returns a Critical finding, the default verdict is NO-GO unless the user explicitly accepts the risk.
-5. **Skip the fan-out only if all of the following are true:** the change touches 2 files or fewer, the diff is under 50 lines, and it does not touch auth, payments, data access, or config/env. Otherwise, default to fan-out. `/ship` is designed for production-bound changes — when the blast radius is non-trivial, run the parallel review even if the diff looks small.
+5. **Skip the fan-out only if all of the following are true:** the change touches 2 files or fewer, the diff is under 50 lines, and it does not touch auth, payments, data access, or config/env. When skipping the fan-out, still spawn `code-reviewer` alone: every change gets reviewed. Otherwise, default to fan-out. `/ship` is designed for production-bound changes — when the blast radius is non-trivial, run the parallel review even if the diff looks small.

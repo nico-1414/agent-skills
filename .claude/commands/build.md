@@ -25,6 +25,10 @@ Pick the next pending task from the plan. Then:
 7. Commit with a descriptive message
 8. Mark the task complete and stop
 
+## Project conventions
+
+Before anything else, look for a `## Conventions for agent-skills` section in the project's `AGENTS.md` or `CLAUDE.md` (format: `references/project-conventions.md`). **If there is none, ignore this section and the "With project conventions" section below: everything works exactly as written.**
+
 ## Autonomous: the whole plan (`/build auto`)
 
 Use this once a spec exists and you want to collapse plan + build into one run. It removes the manual stepping between tasks — **not** the verification. Every task still earns a passing test and its own commit.
@@ -43,3 +47,18 @@ Use this once a spec exists and you want to collapse plan + build into one run. 
 7. **Summarize at the end:** tasks completed, tests added, commits made, and anything skipped, flagged, or left for the user.
 
 If any step fails, follow the agent-skills:debugging-and-error-recovery skill.
+
+## With project conventions (`/build auto <folder>`)
+
+When the project declares conventions, `/build auto` runs the same loop with these differences. `$ARGUMENTS` after `auto` is the folder that holds the spec, plan, journal and report.
+
+1. **Entry.** Refuse to start, saying what is missing, if: the spec file is absent or lacks its approval line; `plan-approval` is `adversarial-review` and `human-decisions` is missing or empty. If the journal already exists, this is a resume: switch to the working branch it (or the folder's README) names and continue from the next pending task.
+2. **Branch.** Create the working branch as `branch` says, from the branch it names. Never commit to that base branch. Push the working branch after every task.
+3. **Small change.** Under the `small-change` threshold, skip the plan and its review; everything else still applies.
+4. **Plan and its approval.** Write the plan at `plan`. With `plan-approval: adversarial-review`, the single human checkpoint of step 4 above is replaced by agent-skills:doubt-driven-development run on the plan, in non-interactive mode: no cross-model second opinion (write in the journal that it was skipped), a fresh-context reviewer that gets the spec and the plan but not your conclusions. Fix what it finds. After 3 cycles that still end on a blocking objection, stop and report "BLOCKED".
+5. **No other human stops.** Replace every "stop and ask the user" of step 6 above, and of the skills you load, with: decide, and write the decision in the journal (format in `references/project-conventions.md`). Only a decision in `human-decisions` goes to the human: write it in the report, set aside the tasks that depend on it, and keep going with the others. High-risk or irreversible tasks are always in that list.
+6. **Tests.** Use the `tests` command; never run what it forbids. Apply the floor of agent-skills:constraint-driven-development: never delete or skip a test, lower a threshold, remove a checker or leave a stub to make a test pass.
+7. **A task that keeps failing.** After agent-skills:debugging-and-error-recovery and two failed attempts, set the task aside in the journal and continue with the tasks that do not depend on it.
+8. **Cost.** After each task, run `cost-check`; past its ceiling, take no new task and report "UNFINISHED".
+9. **Final review.** `/ship` is a human-invoked command and cannot be called from here. Instead, in a single turn, spawn the three personas yourself with the Agent tool: `code-reviewer`, `security-auditor`, `test-engineer`, each on the whole diff between the base branch and the working branch, each told to apply the `review-checklist` file. Under the `small-change` threshold, spawn `code-reviewer` alone. Fix every Critical and Required finding, then spawn a fresh `code-reviewer` to check each fix. Copy every report verbatim next to the plan.
+10. **Report.** Write it at `report`: verdict ("READY FOR HUMAN REVIEW", "UNFINISHED" or "BLOCKED: human decision"), tasks done, decisions taken alone, tasks set aside, what is not proven, decisions waiting for the human. Never merge, never deploy: `deploy` says who does. End with a message whose first 400 characters give the verdict, the branch link and the decisions waiting.

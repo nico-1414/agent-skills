@@ -1,0 +1,63 @@
+# Changes from upstream (addyosmani/agent-skills)
+
+This fork tracks [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) from commit `e997ac5`
+(2026-11-24, version 0.6.18). Every difference is listed here, file by file, with its reason. Re-read this file at
+every "Sync fork".
+
+## 0.6.18-nico.1 (2026-12-03)
+
+### Web skills removed (the fork's users do not build web front ends)
+
+- Removed skills: `accessibility-engineering`, `browser-testing-with-devtools`, `frontend-ui-engineering`,
+  `performance-optimization`, with their eval cases and fixtures.
+- Removed personas: `accessibility-auditor`, `web-performance-auditor`.
+- Removed commands: `/a11y`, `/webperf` (Claude Code `.claude/commands/*.md`, Gemini `commands/*.toml` and
+  `.gemini/commands/*.toml`).
+- References to them removed from: `.claude/commands/review.md`, `.claude/commands/test.md` (and their two Gemini
+  copies), `.claude/commands/ship.md` (accessibility and Core Web Vitals steps of phase B),
+  `skills/code-review-and-quality`, `skills/constraint-driven-development`, `skills/observability-and-instrumentation`,
+  `skills/test-driven-development`, `skills/using-agent-skills` (routing tree and table).
+- Eval cases `api-and-interface-design`, `deprecation-and-migration`, `using-agent-skills`: their negative prompt owned
+  by `frontend-ui-engineering` was replaced by one owned by a kept skill, to keep the 2-negative minimum.
+- **Left as is on purpose** (documentation, not loaded by Claude Code, rewriting it would only grow the diff):
+  `README.md`, `AGENTS.md`, `CLAUDE.md`, `docs/`, `references/accessibility-checklist.md`,
+  `references/performance-checklist.md` and their shared copies under `skills/*/references/shared/`, the Core Web
+  Vitals lines of `skills/shipping-and-launch`, `.github/ISSUE_TEMPLATE/skill-gap.yml`,
+  `evals/plugin/simplify-stays-quiet-on-make-it-fast`.
+
+### Installable from the fork
+
+- `.claude-plugin/marketplace.json`: marketplace renamed `agent-skills-nico`, source points to `nico-1414/agent-skills`
+  (upstream pointed to `addyosmani/agent-skills`, so installing from the fork installed upstream).
+- Version `0.6.18-nico.1` in the 5 manifests checked by `scripts/validate-versions.js`.
+- `.github/workflows/test-plugin-install.yml` NOT changed yet: its install step still names `agent-skills@addy-agent-skills` (the token used on 2026-12-03 lacked the `workflow` scope). Change it to `agent-skills@agent-skills-nico` from the GitHub web editor before enabling Actions on the fork.
+
+### Project conventions (the only new behavior)
+
+- New `references/project-conventions.md`: a project may declare a `## Conventions for agent-skills` section in its
+  `AGENTS.md` or `CLAUDE.md` (spec and plan paths, working branch, plan approval by human or adversarial review,
+  closed list of human decisions, tests, review checklist, cost check, deploy procedure, small-change threshold).
+  **Without that section, every command behaves exactly as upstream.** Same idea as upstream issue #18.
+- `.claude/commands/build.md`: new "With project conventions" section for `/build auto <folder>`: entry checks
+  (refuses to start with adversarial review and no human-decisions list), working branch and resume from the journal,
+  plan approved by `doubt-driven-development` instead of the human, no other human stop outside the declared list
+  (decide and journal instead), task set aside after two failures, cost ceiling, final review by spawning the three
+  personas directly (the `/ship` command keeps `disable-model-invocation`, so it cannot be called from here), report.
+- `.claude/commands/plan.md`, `.claude/commands/spec.md`: write at the conventions' paths; `/spec` still stops for
+  human approval.
+- `.claude/commands/ship.md`: with conventions, verdict "READY FOR HUMAN REVIEW | NOT READY" and rollback through the
+  declared deploy procedure; reviewers apply the declared checklist; under the small-change threshold `code-reviewer`
+  still runs alone (every change gets reviewed).
+- `.claude/commands/constraints.md`, `skills/constraint-driven-development`: never install a tool or edit
+  `AGENTS.md` / `CLAUDE.md` without the human's yes (upstream did both unasked). The floor is unchanged.
+- The Gemini command copies (`commands/*.toml`, `.gemini/commands/*.toml`) only lost their web references: the
+  conventions apply to Claude Code.
+
+## How to update from upstream
+
+1. On GitHub, "Sync fork"; resolve conflicts on the files listed above, keeping upstream's changes elsewhere.
+2. Bump the suffix (`-nico.N+1`) in the 5 manifests: without a new version string, installed copies stay on the old
+   one silently.
+3. Run the checks: `node scripts/validate-skills.js`, `validate-versions.js`, `validate-reference-links.js`,
+   `sync-shared-references.js --check`, `validate-commands.js`, `run-evals.js --min-rank1 95`, `claude plugin validate .`
+4. On each machine: `claude plugin update agent-skills@agent-skills-nico`.

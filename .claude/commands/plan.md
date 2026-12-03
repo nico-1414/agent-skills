@@ -17,3 +17,5 @@ Read the existing spec (SPEC.md or equivalent) and the relevant codebase section
 Save the plan to tasks/plan.md and the task list to tasks/todo.md. If the project's agent rules or the user designate an issue tracker, create one tracker item per task and keep the plan's Task List section as an ordered index of tracker item IDs or links.
 
 If tasks/plan.md or tasks/todo.md already exists with unchecked tasks for different work, stop and ask before writing — never silently overwrite an incomplete plan.
+
+If the project declares conventions (`references/project-conventions.md`), write the plan at their `plan` path instead of `tasks/plan.md`, and with `plan-approval: adversarial-review` run agent-skills:doubt-driven-development on it instead of presenting it for human review.

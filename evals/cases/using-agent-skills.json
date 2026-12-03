@@ -21,8 +21,8 @@
         "owner": "debugging-and-error-recovery"
       },
       {
-        "prompt": "Make the modal accessible for keyboard users",
-        "owner": "frontend-ui-engineering"
+        "prompt": "Write a failing unit test first for the new discount calculation",
+        "owner": "test-driven-development"
       }
     ]
   },
