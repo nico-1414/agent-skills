@@ -4,11 +4,11 @@ This fork tracks [addyosmani/agent-skills](https://github.com/addyosmani/agent-s
 (2026-11-24, version 0.6.18). Every difference is listed here, file by file, with its reason. Re-read this file at
 every "Sync fork".
 
-## 0.6.18-nico.2 and 0.6.18-nico.3 (2026-12-03; nico.3 = fixes from the adversarial review)
+## 0.6.18-nico.2 to 0.6.18-nico.4 (2026-12-03; nico.3 = fixes from the adversarial review, nico.4 = a single spec review)
 
 - `.claude/commands/spec.md`: new `spec-review` convention. With `spec-review: adversarial-review`, the spec is
-  reviewed by a fresh-context reviewer (`doubt-driven-development`, at most 3 cycles) and fixed before the human
-  sees it; the report is saved in the spec's folder. Reason: the human should only judge a spec already challenged.
+  reviewed once by a fresh-context reviewer (`doubt-driven-development`, no second cycle: the user's choice, one
+  review has always been enough for them) and fixed before the human sees it; the report is saved in the spec's folder. Reason: the human should only judge a spec already challenged.
 - `.claude/commands/spec.md`: template for work that writes no code (measurement, analysis, document, settings):
   Objective, Questions, Data and sources, Method, Done when, Boundaries. Reason: the six code areas (commands,
   project structure, code style...) are empty or forced for that kind of work.
