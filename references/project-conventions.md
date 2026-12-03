@@ -21,7 +21,7 @@ field is one bullet: `- **field**: value`. Unknown fields are ignored.
 | `plan` | Plan file, relative to the same folder (e.g. `PLAN.md`) | `tasks/plan.md` |
 | `journal` | Run journal, relative to the same folder (e.g. `JOURNAL.md`) | none |
 | `branch` | How to name and create the working branch (e.g. `chantier/<name>` from `main`) | current branch |
-| `spec-review` | `none` or `adversarial-review`, optionally followed by the review report file, relative to the folder (e.g. `adversarial-review, report in REVUE-CADRAGE.md`). With `adversarial-review`, `/spec` has a fresh-context reviewer check the spec and fixes it before showing it to the human | `none`: the spec goes straight to the human |
+| `spec-review` | `none` or `adversarial-review`, optionally followed by the review report file, relative to the folder (e.g. `adversarial-review, report in REVUE-CADRAGE.md`). With `adversarial-review`, `/spec` has a fresh-context reviewer check the spec and fixes it before showing it to the human Optionally a reviewer model (e.g. `reviewer opus`). Reports are named from the report file plus the spec version and cycle (default `SPEC-REVIEW.md`, e.g. `SPEC-REVIEW-V2-1.md`) | `none`: the spec goes straight to the human |
 | `plan-approval` | `human` or `adversarial-review` | `human` |
 | `human-decisions` | The closed list of decisions only a human may take. **Required**: `/build auto` refuses to start without it | none: every ambiguity stops and asks |
 | `tests` | The test command, and what must never be run | auto-detected test suite |
@@ -44,7 +44,7 @@ field is one bullet: `- **field**: value`. Unknown fields are ignored.
 
 ## How each command uses it
 
-- `/spec`: writes the spec at `spec`; with `spec-review: adversarial-review`, has it reviewed by a fresh-context reviewer and fixes it first; then stops for the human, as upstream. Work that writes no code uses the command's non-code template.
+- `/spec`: writes the spec at `spec`; with `spec-review: adversarial-review`, has it reviewed by a fresh-context reviewer (non-interactive, at most 3 cycles) and fixes it first; then stops for the human, as upstream. Work whose deliverable is an answer or a document uses the command's non-code template.
 - `/plan`: writes the plan at `plan`. With `plan-approval: adversarial-review`, it runs `doubt-driven-development` on
   the plan instead of presenting it for human approval.
 - `/build auto`: see the "With project conventions" section of the command.

@@ -4,7 +4,7 @@ This fork tracks [addyosmani/agent-skills](https://github.com/addyosmani/agent-s
 (2026-11-24, version 0.6.18). Every difference is listed here, file by file, with its reason. Re-read this file at
 every "Sync fork".
 
-## 0.6.18-nico.2 (2026-12-03)
+## 0.6.18-nico.2 and 0.6.18-nico.3 (2026-12-03; nico.3 = fixes from the adversarial review)
 
 - `.claude/commands/spec.md`: new `spec-review` convention. With `spec-review: adversarial-review`, the spec is
   reviewed by a fresh-context reviewer (`doubt-driven-development`, at most 3 cycles) and fixed before the human
@@ -15,7 +15,11 @@ every "Sync fork".
 - `references/project-conventions.md`: `spec-review` field and the `/spec` line updated.
 - `skills/spec-driven-development/SKILL.md`: `user-invocable: false`, hidden from the `/` menu. Reason: picked from
   the menu, the skill runs without the command's project conventions and writes the spec in the wrong place;
-  `/spec` still loads it.
+  `/spec` still loads it. Claude can still load the skill on its own (then also without the conventions): only the
+  menu entry is gone.
+- `.claude/commands/plan.md`: the plan review runs in non-interactive mode (it asked the user about a cross-model
+  opinion at each cycle). `.claude/commands/build.md`: refuses to start while the spec holds an
+  `OPEN REVIEW OBJECTION:` line. Both after the adversarial review of this version.
 - `scripts/lib/skill-lint.js`: `user-invocable` accepted at the top of a skill's frontmatter (Claude Code field;
   `claude plugin validate` accepts it). Reason: the fork's users run Claude Code only.
 - Gemini and Codex command copies left as upstream (not used by the fork's users).

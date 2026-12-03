@@ -605,6 +605,15 @@ test('all six specification keys are accepted at the top level', () => {
   assert.deepEqual(errors.filter(e => SPEC_KEY_RE.test(e)), []);
 });
 
+test('fork: user-invocable is accepted at the top level', () => {
+  const { errors } = lintSkillContent('alpha', skillWithFrontmatter([
+    'name: alpha',
+    'user-invocable: false',
+    'description: Designs alphas. Use when building one.',
+  ]), KNOWN);
+  assert.deepEqual(errors.filter(e => SPEC_KEY_RE.test(e)), []);
+});
+
 test('vendor fields nested under metadata are not top-level keys', () => {
   const { errors } = lintSkillContent('alpha', skillWithFrontmatter([
     'name: alpha',

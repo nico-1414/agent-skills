@@ -18,4 +18,4 @@ Save the plan to tasks/plan.md and the task list to tasks/todo.md. If the projec
 
 If tasks/plan.md or tasks/todo.md already exists with unchecked tasks for different work, stop and ask before writing — never silently overwrite an incomplete plan.
 
-If the project declares conventions (`${CLAUDE_PLUGIN_ROOT}/references/project-conventions.md`), write the plan at their `plan` path instead of `tasks/plan.md`, and with `plan-approval: adversarial-review` run agent-skills:doubt-driven-development on it instead of presenting it for human review.
+If the project declares conventions (`${CLAUDE_PLUGIN_ROOT}/references/project-conventions.md`), write the plan at their `plan` path instead of `tasks/plan.md`, and with `plan-approval: adversarial-review` run agent-skills:doubt-driven-development on it in non-interactive mode (no cross-model second opinion, no question to the user during the review; say it was skipped) instead of presenting it for human review.
