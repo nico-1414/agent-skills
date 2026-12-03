@@ -21,4 +21,4 @@ Save the spec as SPEC.md in the project root and confirm with the user before pr
 
 **Delta spec** (SPEC.md exists and this request is a change to what it describes): do not overwrite it — write a delta spec (e.g. SPEC-<change-slug>.md) covering only the change, per the skill's Spec Evolution section, and confirm with the user before proceeding.
 
-If the project declares conventions (`references/project-conventions.md`), write the spec at their `spec` path (relative to the folder given as argument) and in the project's language, then stop for human approval as above. Only the human adds the approval line.
+If the project declares conventions (`${CLAUDE_PLUGIN_ROOT}/references/project-conventions.md`), write the spec at their `spec` path (relative to the folder given as argument) and in the project's language, then stop for human approval as above. Only the human adds the approval line.

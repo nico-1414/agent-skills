@@ -11,7 +11,9 @@ A level-2 heading named `## Conventions for agent-skills` in the project's `AGEN
 found, `AGENTS.md` first). The heading text may be translated (for example `## Conventions pour agent-skills`). Each
 field is one bullet: `- **field**: value`. Unknown fields are ignored.
 
-**No section: nothing changes.** Every command behaves exactly as documented upstream, human checkpoints included.
+**No section: nothing changes** in `/spec`, `/plan`, `/build` and `/ship`, human checkpoints included. Two changes of
+this fork apply always: `constraint-driven-development` and `/constraints` ask before installing a tool or editing
+`AGENTS.md` / `CLAUDE.md` (see `CHANGELOG-FORK.md`).
 
 ## Fields
 
@@ -22,7 +24,7 @@ field is one bullet: `- **field**: value`. Unknown fields are ignored.
 | `journal` | Run journal, relative to the same folder (e.g. `JOURNAL.md`) | none |
 | `branch` | How to name and create the working branch (e.g. `chantier/<name>` from `main`) | current branch |
 | `plan-approval` | `human` or `adversarial-review` | `human` |
-| `human-decisions` | The closed list of decisions only a human may take | none: every ambiguity stops and asks |
+| `human-decisions` | The closed list of decisions only a human may take. **Required**: `/build auto` refuses to start without it | none: every ambiguity stops and asks |
 | `tests` | The test command, and what must never be run | auto-detected test suite |
 | `review-checklist` | A file every reviewer must apply in addition to its own axes | none |
 | `cost-check` | A command that prints tokens used so far, and the ceiling | none |
@@ -32,9 +34,8 @@ field is one bullet: `- **field**: value`. Unknown fields are ignored.
 
 ## Safety rules that apply whenever the section exists
 
-1. **`adversarial-review` requires `human-decisions`.** If `plan-approval` is `adversarial-review` and
-   `human-decisions` is missing or empty, `/build auto` refuses to start and says why. An empty list would mean the
-   agent decides everything alone, silently.
+1. **`human-decisions` is required.** If it is missing or empty, `/build auto` refuses to start and says why. An
+   empty list would mean the agent decides everything alone, silently.
 2. **Never deploy, never merge.** Unless `deploy` explicitly says the agent may, the agent does neither; it reports
    "READY FOR HUMAN REVIEW".
 3. **The project's rules file wins** over any skill's advice (for example "merge small increments to the main branch"

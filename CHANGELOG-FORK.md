@@ -29,7 +29,9 @@ every "Sync fork".
 
 - `.claude-plugin/marketplace.json`: marketplace renamed `agent-skills-nico`, source points to `nico-1414/agent-skills`
   (upstream pointed to `addyosmani/agent-skills`, so installing from the fork installed upstream).
-- Version `0.6.18-nico.1` in the 5 manifests checked by `scripts/validate-versions.js`.
+- Version `0.6.18-nico.1` in the 5 manifests checked by `scripts/validate-versions.js`: `plugin.json`,
+  `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.codex-plugin/plugin.json`,
+  `.agents/plugins/marketplace.json`.
 - `.github/workflows/test-plugin-install.yml` NOT changed yet: its install step still names `agent-skills@addy-agent-skills` (the token used on 2026-12-03 lacked the `workflow` scope). Change it to `agent-skills@agent-skills-nico` from the GitHub web editor before enabling Actions on the fork.
 
 ### Project conventions (the only new behavior)
@@ -37,7 +39,8 @@ every "Sync fork".
 - New `references/project-conventions.md`: a project may declare a `## Conventions for agent-skills` section in its
   `AGENTS.md` or `CLAUDE.md` (spec and plan paths, working branch, plan approval by human or adversarial review,
   closed list of human decisions, tests, review checklist, cost check, deploy procedure, small-change threshold).
-  **Without that section, every command behaves exactly as upstream.** Same idea as upstream issue #18.
+  **Without that section, `/spec`, `/plan`, `/build` and `/ship` behave exactly as upstream.** Same idea as upstream
+  issue #18. The commands cite it as `${CLAUDE_PLUGIN_ROOT}/references/project-conventions.md`.
 - `.claude/commands/build.md`: new "With project conventions" section for `/build auto <folder>`: entry checks
   (refuses to start with adversarial review and no human-decisions list), working branch and resume from the journal,
   plan approved by `doubt-driven-development` instead of the human, no other human stop outside the declared list
@@ -45,11 +48,13 @@ every "Sync fork".
   personas directly (the `/ship` command keeps `disable-model-invocation`, so it cannot be called from here), report.
 - `.claude/commands/plan.md`, `.claude/commands/spec.md`: write at the conventions' paths; `/spec` still stops for
   human approval.
-- `.claude/commands/ship.md`: with conventions, verdict "READY FOR HUMAN REVIEW | NOT READY" and rollback through the
-  declared deploy procedure; reviewers apply the declared checklist; under the small-change threshold `code-reviewer`
-  still runs alone (every change gets reviewed).
+- `.claude/commands/ship.md`: only with conventions: verdict "READY FOR HUMAN REVIEW | NOT READY", rollback through
+  the declared deploy procedure, reviewers apply the declared checklist, and `code-reviewer` still runs alone when
+  rule 5 skips the fan-out (every change gets reviewed).
 - `.claude/commands/constraints.md`, `skills/constraint-driven-development`: never install a tool or edit
-  `AGENTS.md` / `CLAUDE.md` without the human's yes (upstream did both unasked). The floor is unchanged.
+  `AGENTS.md` / `CLAUDE.md` without the human's yes (upstream did both unasked). **This change applies with or
+  without conventions, on purpose.** The floor is unchanged. The `check:a11y` npm script in its examples is left: it
+  is an example of a project script, not the removed `/a11y` command.
 - The Gemini command copies (`commands/*.toml`, `.gemini/commands/*.toml`) only lost their web references: the
   conventions apply to Claude Code.
 
