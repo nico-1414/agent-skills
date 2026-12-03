@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "agent-skills",
-      "version": "0.6.18-nico.1",
+      "version": "0.6.18-nico.2",
       "source": {
         "source": "github",
         "repo": "nico-1414/agent-skills"

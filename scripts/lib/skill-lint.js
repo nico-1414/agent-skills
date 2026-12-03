@@ -49,6 +49,9 @@ const SPEC_FRONTMATTER_KEYS = new Set([
   'compatibility',
   'metadata',
   'allowed-tools',
+  // Fork (nico-1414): Claude Code field that hides a skill from the `/` menu while
+  // commands still load it. The fork's users run Claude Code only (CHANGELOG-FORK.md).
+  'user-invocable',
 ]);
 
 // A skill directory name must be lowercase-hyphen-separated
