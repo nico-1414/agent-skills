@@ -11,9 +11,7 @@ A level-2 heading named `## Conventions for agent-skills` in the project's `AGEN
 found, `AGENTS.md` first). The heading text may be translated (for example `## Conventions pour agent-skills`). Each
 field is one bullet: `- **field**: value`. Unknown fields are ignored.
 
-**No section: nothing changes** in `/spec`, `/plan`, `/build` and `/ship`, human checkpoints included. Two changes of
-this fork apply always: `constraint-driven-development` and `/constraints` ask before installing a tool or editing
-`AGENTS.md` / `CLAUDE.md` (see `CHANGELOG-FORK.md`).
+**No section: nothing changes**: every command behaves exactly as upstream, human checkpoints included.
 
 ## Fields
 

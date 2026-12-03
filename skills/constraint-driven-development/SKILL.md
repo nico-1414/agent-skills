@@ -37,8 +37,6 @@ Apply this skill when:
 
 The interview needs a live user. **Don't run it in non-interactive contexts** (CI, `/loop`, autonomous runs). If constraints are missing and you're in one of those, apply the Floor below, note that you did, and flag the rest for a human.
 
-**Ask first, always.** Installing a tool or editing `AGENTS.md` / `CLAUDE.md` changes the user's machine or rules: propose the exact command or line, and do it only after the human says yes. In a non-interactive run, never do either; list them for the human.
-
 ## The Process
 
 ### Step 1: Detect before you ask
@@ -139,7 +137,7 @@ number and no command in this column is an aspiration, not a constraint.
 | W1 | `no-explicit-any` | `src/legacy/**` | Rewrite tracked in ENG-441 | @addy | 2026-11-01 |
 ```
 
-Then propose to the human one line for `AGENTS.md` and `CLAUDE.md`, and add it only after their yes: `Read CONSTRAINTS.md before writing code. Do not weaken it to make a change pass.`
+Then add one line to `AGENTS.md` and `CLAUDE.md`: `Read CONSTRAINTS.md before writing code. Do not weaken it to make a change pass.`
 
 ### Step 4: Install what each dimension needs
 

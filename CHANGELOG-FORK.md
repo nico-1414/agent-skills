@@ -51,10 +51,8 @@ every "Sync fork".
 - `.claude/commands/ship.md`: only with conventions: verdict "READY FOR HUMAN REVIEW | NOT READY", rollback through
   the declared deploy procedure, reviewers apply the declared checklist, and `code-reviewer` still runs alone when
   rule 5 skips the fan-out (every change gets reviewed).
-- `.claude/commands/constraints.md`, `skills/constraint-driven-development`: never install a tool or edit
-  `AGENTS.md` / `CLAUDE.md` without the human's yes (upstream did both unasked). **This change applies with or
-  without conventions, on purpose.** The floor is unchanged. The `check:a11y` npm script in its examples is left: it
-  is an example of a project script, not the removed `/a11y` command.
+- `skills/constraint-driven-development`: only its reference to the removed `performance-optimization` skill is gone;
+  it still installs tools and edits `AGENTS.md` / `CLAUDE.md` as upstream (wanted: the human should not have to act).
 - The Gemini command copies (`commands/*.toml`, `.gemini/commands/*.toml`) only lost their web references: the
   conventions apply to Claude Code.
 
