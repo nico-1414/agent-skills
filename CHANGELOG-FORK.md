@@ -4,6 +4,15 @@ This fork tracks [addyosmani/agent-skills](https://github.com/addyosmani/agent-s
 (2026-11-24, version 0.6.18). Every difference is listed here, file by file, with its reason. Re-read this file at
 every "Sync fork".
 
+## 0.6.18-nico.5 (2026-12-05)
+
+- `.claude/commands/build.md` and `.claude/commands/spec.md`: `disable-model-invocation: true` removed, and the
+  description says when Claude may invoke them itself (`build` only as `auto <folder>` on an approved spec; `spec`
+  only when the user asks for a spec). Reason: the user wants "do this project" to start `/build auto` when the spec
+  is approved, and the agent to write the spec when they choose it. The project's guard still arms when the agent
+  invokes `build auto` (monorepo hook `garde_seance_autonome.py`, `Skill` matcher). The Gemini copies carry the same
+  descriptions (validate-commands requires it).
+
 ## 0.6.18-nico.2 to 0.6.18-nico.4 (2026-12-03; nico.3 = fixes from the adversarial review, nico.4 = a single spec review)
 
 - `.claude/commands/spec.md`: new `spec-review` convention. With `spec-review: adversarial-review`, the spec is

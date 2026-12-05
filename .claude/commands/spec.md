@@ -1,6 +1,5 @@
 ---
-description: Start spec-driven development — write a structured specification before writing code
-disable-model-invocation: true
+description: Start spec-driven development — write a structured specification before writing code. Claude may invoke it itself only when the user asks for a spec to be written.
 ---
 
 Invoke the agent-skills:spec-driven-development skill.

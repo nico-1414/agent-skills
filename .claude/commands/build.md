@@ -1,6 +1,5 @@
 ---
-description: Implement tasks incrementally — build, test, verify, commit. Add "auto" to run the whole plan in one approved pass.
-disable-model-invocation: true
+description: Implement tasks incrementally — build, test, verify, commit. Add "auto" to run the whole plan in one approved pass. Claude may invoke it itself only as `auto <folder>`, when the user asks to carry out a piece of work whose spec in that folder is approved.
 ---
 
 Invoke the agent-skills:incremental-implementation skill alongside agent-skills:test-driven-development.

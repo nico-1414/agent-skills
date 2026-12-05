@@ -1,4 +1,4 @@
-description = "Start spec-driven development — write a structured specification before writing code"
+description = "Start spec-driven development — write a structured specification before writing code. Claude may invoke it itself only when the user asks for a spec to be written."
 
 prompt = """
 Invoke the spec-driven-development skill.

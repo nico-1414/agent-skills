@@ -1,4 +1,4 @@
-description = "Implement tasks incrementally — build, test, verify, commit. Add \"auto\" to run the whole plan in one approved pass."
+description = "Implement tasks incrementally — build, test, verify, commit. Add \"auto\" to run the whole plan in one approved pass. Claude may invoke it itself only as `auto <folder>`, when the user asks to carry out a piece of work whose spec in that folder is approved."
 
 prompt = """
 Invoke the incremental-implementation skill alongside test-driven-development.
