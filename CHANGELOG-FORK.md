@@ -4,6 +4,14 @@ This fork tracks [addyosmani/agent-skills](https://github.com/addyosmani/agent-s
 (2026-11-24, version 0.6.18). Every difference is listed here, file by file, with its reason. Re-read this file at
 every "Sync fork".
 
+## 0.6.18-nico.6 (2026-12-05)
+
+- `.claude/commands/build.md` step 8: at the `cost-check` ceiling, if the conventions say how to continue, the agent
+  starts the next session itself with the same command instead of reporting "UNFINISHED"; the check also runs after
+  the plan review. Reason: the user's correction (« j'ai précisément utilisé la commande /build auto pour que j'aie à
+  m'occuper de rien ») after a run stopped at the ceiling before any code. `references/project-conventions.md`:
+  `cost-check` may name the continuation and an overall ceiling.
+
 ## 0.6.18-nico.5 (2026-12-05)
 
 - `.claude/commands/build.md` and `.claude/commands/spec.md`: `disable-model-invocation: true` removed, and the

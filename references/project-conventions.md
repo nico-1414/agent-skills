@@ -26,7 +26,7 @@ field is one bullet: `- **field**: value`. Unknown fields are ignored.
 | `human-decisions` | The closed list of decisions only a human may take. **Required**: `/build auto` refuses to start without it | none: every ambiguity stops and asks |
 | `tests` | The test command, and what must never be run | auto-detected test suite |
 | `review-checklist` | A file every reviewer must apply in addition to its own axes | none |
-| `cost-check` | A command that prints tokens used so far, and the ceiling | none |
+| `cost-check` | A command that prints tokens used so far, and the ceiling. Optionally how to continue in a fresh session at the ceiling (the command that starts it), and an overall ceiling for the whole run | none |
 | `deploy` | The project's deploy procedure, and who triggers it | the skills' own advice |
 | `small-change` | Threshold under which no plan is written (e.g. `≤ 2 files and < 50 changed lines`) | none |
 | `report` | Where the final report is written (e.g. `COMPTE_RENDU.md` in the same folder) | in the conversation |
